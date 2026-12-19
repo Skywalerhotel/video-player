@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video Player</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <main class="app">
+    <h1>Video Player</h1>
+
+    <form id="source-form" class="source-form">
+      <input
+        id="url-input"
+        type="text"
+        placeholder="Paste a YouTube URL or a direct video file URL (mp4, webm, …)"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button id="load-btn" type="submit">Load</button>
+    </form>
+
+    <section id="player-section" class="player-section hidden">
+      <div id="stage" class="stage">
+        <video id="video" class="hidden" playsinline></video>
+        <div id="yt-mount" class="hidden"></div>
+        <div id="spinner" class="spinner hidden"></div>
+        <div id="feedback-left" class="seek-feedback left"></div>
+        <div id="feedback-right" class="seek-feedback right"></div>
+
+        <div class="controls">
+          <div class="seek-area">
+            <div id="seek-bar" class="seek-bar" title="Seek">
+              <div id="buffer-bar" class="seek-buffer"></div>
+              <div id="played-bar" class="seek-played"></div>
+            </div>
+          </div>
+
+          <div class="buttons-row">
+            <button id="play-btn" type="button" title="Play / Pause (Space)">&#9654;</button>
+            <span id="time-display" class="time-display">0:00 / 0:00</span>
+            <select id="audio-track-select" class="audio-select" title="Sound track"></select>
+            <button id="mute-btn" type="button" title="Mute / Unmute (M)">&#128266;</button>
+            <input id="volume-slider" class="volume-slider" type="range" min="0" max="100" value="100" title="Volume" />
+            <button id="fullscreen-btn" type="button" title="Fullscreen (F)">&#9974;</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="status-row">
+        <button id="cc-btn" type="button" class="cc-btn" title="Closed captions (C)">CC</button>
+        <span id="buffer-status"></span>
+        <span id="source-status"></span>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
