@@ -7,6 +7,8 @@ A professional, dependency-free HTML/CSS/JS video player. Paste a URL and play i
 - **URL input** — accepts YouTube URLs (`youtube.com/watch`, `youtu.be`, `/shorts/`, `/embed/`, `/live/`) and direct video file URLs (mp4, webm, ogg, …)
 - **Native YouTube player** — YouTube videos play through the official IFrame Player API with a fully custom control bar
 - **Seeking** — click or drag on the seek bar; buffered range is shown behind the played position
+- **On-video gestures** — single tap toggles play/pause; double-tap the left/right side of the video seeks ∓/±10s with on-screen feedback (arrow keys also seek ±10s)
+- **On-video controls** — play/pause, seekbar, time, CC, sound track, volume/mute and fullscreen are overlaid on the video and auto-hide during playback; move the pointer or tap to bring them back
 - **60s buffer target** — live "Buffer ahead" indicator (target: 60 seconds) with buffered progress on the seek bar and a spinning loader while buffering
 - **Sound track** — audio track selector, populated from the source's alternative audio tracks where the browser exposes them
 - **Closed captions (CC)** — toggle button, **off by default**; enabled when the source has caption tracks

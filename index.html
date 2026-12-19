@@ -26,28 +26,30 @@
         <video id="video" class="hidden" playsinline></video>
         <div id="yt-mount" class="hidden"></div>
         <div id="spinner" class="spinner hidden"></div>
-      </div>
+        <div id="feedback-left" class="seek-feedback left"></div>
+        <div id="feedback-right" class="seek-feedback right"></div>
 
-      <div class="controls">
-        <button id="play-btn" type="button" title="Play / Pause (Space)">&#9654;</button>
+        <div class="controls">
+          <button id="play-btn" type="button" title="Play / Pause (Space)">&#9654;</button>
 
-        <div class="seek-area">
-          <div id="seek-bar" class="seek-bar" title="Seek">
-            <div id="buffer-bar" class="seek-buffer"></div>
-            <div id="played-bar" class="seek-played"></div>
+          <div class="seek-area">
+            <div id="seek-bar" class="seek-bar" title="Seek">
+              <div id="buffer-bar" class="seek-buffer"></div>
+              <div id="played-bar" class="seek-played"></div>
+            </div>
           </div>
+
+          <span id="time-display" class="time-display">0:00 / 0:00</span>
+
+          <button id="cc-btn" type="button" class="cc-btn" title="Closed captions (C)">CC</button>
+
+          <select id="audio-track-select" class="audio-select" title="Sound track"></select>
+
+          <button id="mute-btn" type="button" title="Mute / Unmute (M)">&#128266;</button>
+          <input id="volume-slider" class="volume-slider" type="range" min="0" max="100" value="100" title="Volume" />
+
+          <button id="fullscreen-btn" type="button" title="Fullscreen (F)">&#9974;</button>
         </div>
-
-        <span id="time-display" class="time-display">0:00 / 0:00</span>
-
-        <button id="cc-btn" type="button" class="cc-btn" title="Closed captions (C)">CC</button>
-
-        <select id="audio-track-select" class="audio-select" title="Sound track"></select>
-
-        <button id="mute-btn" type="button" title="Mute / Unmute (M)">&#128266;</button>
-        <input id="volume-slider" class="volume-slider" type="range" min="0" max="100" value="100" title="Volume" />
-
-        <button id="fullscreen-btn" type="button" title="Fullscreen (F)">&#9974;</button>
       </div>
 
       <div class="status-row">

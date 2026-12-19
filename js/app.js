@@ -9,6 +9,8 @@ const els = {
   video: document.getElementById('video'),
   ytMount: document.getElementById('yt-mount'),
   spinner: document.getElementById('spinner'),
+  feedbackLeft: document.getElementById('feedback-left'),
+  feedbackRight: document.getElementById('feedback-right'),
   playBtn: document.getElementById('play-btn'),
   seekBar: document.getElementById('seek-bar'),
   bufferBar: document.getElementById('buffer-bar'),
@@ -34,6 +36,10 @@ const state = {
 };
 
 let ytApiPromise = null;
+let controlsHideTimer = null;
+let lastTapTime = 0;
+let lastTapX = 0;
+let singleTapTimer = null;
 
 function loadYouTubeApi() {
   if (window.YT && window.YT.Player) return Promise.resolve();
@@ -70,6 +76,36 @@ function setSourceStatus(message, isError) {
 
 function updatePlayButton(playing) {
   els.playBtn.innerHTML = playing ? '&#10073;&#10073;' : '&#9654;';
+  if (playing) scheduleControlsHide();
+  else showControls();
+}
+
+function isPlaying() {
+  if (state.type === 'youtube' && state.ytReady) {
+    return state.ytPlayer.getPlayerState() === window.YT.PlayerState.PLAYING;
+  }
+  if (state.type === 'native') return !els.video.paused && !els.video.ended;
+  return false;
+}
+
+function showControls() {
+  els.stage.classList.remove('controls-hidden');
+  scheduleControlsHide();
+}
+
+function scheduleControlsHide() {
+  clearTimeout(controlsHideTimer);
+  if (state.type && isPlaying()) {
+    controlsHideTimer = setTimeout(() => els.stage.classList.add('controls-hidden'), 3000);
+  }
+}
+
+function showSeekFeedback(direction) {
+  const el = direction < 0 ? els.feedbackLeft : els.feedbackRight;
+  el.textContent = direction < 0 ? '⏪ 10' : '10 ⏩';
+  el.classList.remove('show');
+  void el.offsetWidth;
+  el.classList.add('show');
 }
 
 function renderProgress(currentTime, duration, loadedSeconds) {
@@ -236,13 +272,28 @@ function togglePlay() {
   }
 }
 
-function seekToRatio(ratio) {
-  const time = Math.max(0, Math.min(1, ratio)) * state.duration;
+function getCurrentTime() {
+  if (state.type === 'youtube' && state.ytReady) return state.ytPlayer.getCurrentTime() || 0;
+  if (state.type === 'native') return els.video.currentTime;
+  return 0;
+}
+
+function seekToTime(time) {
   if (state.type === 'youtube' && state.ytReady) {
     state.ytPlayer.seekTo(time, true);
   } else if (state.type === 'native') {
     els.video.currentTime = time;
   }
+}
+
+function seekBy(seconds) {
+  if (!state.duration) return;
+  seekToTime(Math.min(state.duration, Math.max(0, getCurrentTime() + seconds)));
+}
+
+function seekToRatio(ratio) {
+  if (!state.duration) return;
+  seekToTime(Math.max(0, Math.min(1, ratio)) * state.duration);
 }
 
 function ratioFromPointerEvent(event) {
@@ -453,7 +504,40 @@ document.addEventListener('keydown', (event) => {
     toggleFullscreen();
   } else if (event.key === 'c') {
     toggleCc();
+  } else if (event.key === 'ArrowLeft') {
+    seekBy(-10);
+    showSeekFeedback(-1);
+  } else if (event.key === 'ArrowRight') {
+    seekBy(10);
+    showSeekFeedback(1);
   }
 });
 
+function setupStageInteractions() {
+  els.stage.addEventListener('pointermove', showControls);
+  els.stage.addEventListener('pointerup', (event) => {
+    if (!state.type || event.target.closest('.controls')) return;
+    showControls();
+    const now = Date.now();
+    const isDouble = now - lastTapTime < 300 && Math.abs(event.clientX - lastTapX) < 40;
+    if (isDouble) {
+      clearTimeout(singleTapTimer);
+      singleTapTimer = null;
+      lastTapTime = 0;
+      const rect = els.stage.getBoundingClientRect();
+      const direction = event.clientX - rect.left < rect.width / 2 ? -1 : 1;
+      seekBy(10 * direction);
+      showSeekFeedback(direction);
+    } else {
+      lastTapTime = now;
+      lastTapX = event.clientX;
+      singleTapTimer = setTimeout(() => {
+        singleTapTimer = null;
+        togglePlay();
+      }, 300);
+    }
+  });
+}
+
 setupSeekBar();
+setupStageInteractions();
